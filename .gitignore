@@ -1,0 +1,24 @@
+# 环境变量与密钥（绝不入库）
+.env
+.env.*
+!.env.example
+*.key
+data/secret.key
+
+# Go 构建产物
+bin/
+*.exe
+
+# 前端依赖与构建产物
+web/node_modules/
+web/dist/
+
+# 日志与运行时数据
+logs/
+*.log
+run/*.pid
+run/*.sock
+
+# 系统文件与本地工作区数据
+.DS_Store
+.workbuddy/

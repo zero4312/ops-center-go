@@ -1,0 +1,108 @@
+:root {
+  --oc-bg: #f0f2f5;
+  --oc-sidebar: #1f2937;
+  --oc-sidebar-active: #2563eb;
+  --oc-header-h: 56px;
+}
+
+* { box-sizing: border-box; }
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--oc-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 登录 */
+.login-wrap {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+}
+.login-card { width: 400px; padding: 36px 32px; border-radius: 10px; background: #fff; }
+.login-title { text-align: center; margin-bottom: 6px; font-size: 22px; font-weight: 600; color: #1f2937; }
+.login-sub { text-align: center; margin-bottom: 26px; font-size: 13px; color: #909399; }
+
+/* 布局 */
+.oc-header {
+  height: var(--oc-header-h);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  box-shadow: 0 1px 4px rgba(0,21,41,.08);
+  z-index: 10;
+  position: relative;
+}
+.oc-logo { font-size: 17px; font-weight: 700; color: #1f2937; margin-right: 20px; white-space: nowrap; }
+.oc-logo span { color: #2563eb; }
+.oc-app-select { min-width: 260px; }
+.oc-header-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.oc-user { display: flex; align-items: center; gap: 8px; cursor: pointer; color: #303133; font-size: 14px; }
+.oc-body { display: flex; height: calc(100vh - var(--oc-header-h)); }
+.oc-sidebar {
+  width: 190px;
+  background: var(--oc-sidebar);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.oc-menu-item {
+  padding: 13px 20px;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 3px solid transparent;
+  transition: all .15s;
+}
+.oc-menu-item:hover { background: rgba(255,255,255,.06); color: #fff; }
+.oc-menu-item.active {
+  background: rgba(37,99,235,.18);
+  color: #fff;
+  border-left-color: var(--oc-sidebar-active);
+}
+.oc-menu-group { padding: 16px 20px 6px; font-size: 11px; color: #64748b; letter-spacing: 1px; }
+.oc-main { flex: 1; overflow-y: auto; padding: 16px; }
+
+/* 通用 */
+.page-title { font-size: 18px; font-weight: 600; color: #1f2937; margin: 0 0 14px; }
+.oc-card { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+.oc-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.oc-spacer { flex: 1; }
+.stat-card { text-align: center; }
+.stat-value { font-size: 28px; font-weight: 700; line-height: 1.2; }
+.stat-label { font-size: 13px; color: #909399; margin-top: 4px; }
+.text-muted { color: #909399; }
+.text-success { color: #52c41a; }
+.text-danger { color: #ff4d4f; }
+.text-warning { color: #fa8c16; }
+.text-primary { color: #2563eb; }
+.app-block {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.app-name { font-size: 14px; font-weight: 600; color: #303133; margin-bottom: 6px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-sub { font-size: 12px; margin-top: 4px; }
+.mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+
+/* 状态点 */
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.dot-running { background: #52c41a; }
+.dot-stopped { background: #ff4d4f; }
+.dot-other { background: #909399; }
+
+/* 执行记录目标实例单元格换行 */
+.task-cell-wrap .ant-table-cell { white-space: normal !important; word-break: break-word; line-height: 1.6; }
+.ant-table-wrapper .ant-table-thead > tr > th { background: #fafafa; }
+
+/* 覆盖 Ant Design Vue 表格小尺寸下按钮间距 */
+.ant-table-small .ant-btn-link { padding-inline: 4px; }
